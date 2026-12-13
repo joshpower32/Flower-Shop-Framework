@@ -1,0 +1,5 @@
+/* Self-hosted fonts (from @fontsource, SIL Open Font License) — no Google requests */
+@font-face { font-family: "Gilda Display"; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/fonts/gilda-display-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/fonts/nunito-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("assets/fonts/nunito-sans-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("assets/fonts/nunito-sans-latin-700-normal.woff2") format("woff2"); }

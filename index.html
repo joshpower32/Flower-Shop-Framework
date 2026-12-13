@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,12 +8,12 @@
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preconnect" href="https://images.pexels.com">
     <link rel="preload" as="image" href="https://images.pexels.com/photos/11196806/pexels-photo-11196806.jpeg?auto=compress&cs=tinysrgb&w=1600">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&amp;family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="fonts.css">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="consent.css">
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
     <!-- ===== Header / Nav ===== -->
     <header class="site-header" id="top">
         <div class="wrap nav">
@@ -36,6 +36,8 @@
         </div>
     </header>
 
+    <main id="main" tabindex="-1">
+
     <!-- ===== Hero ===== -->
     <section class="hero" id="hero">
         <div class="wrap hero-inner">
@@ -48,7 +50,7 @@
             </div>
             <div class="hero-carousel">
                 <button class="hero-arrow" type="button" id="heroPrev" aria-label="Previous background photo">&#8249;</button>
-                <div class="hero-dots" id="heroDots" aria-label="Change background photo"></div>
+                <div class="hero-dots" id="heroDots" role="group" aria-label="Change background photo"></div>
                 <button class="hero-arrow" type="button" id="heroNext" aria-label="Next background photo">&#8250;</button>
             </div>
         </div>
@@ -56,9 +58,9 @@
 
     <!-- ===== Trust badges ===== -->
     <section class="badges wrap">
-        <button class="badge" type="button" data-target="#about" aria-label="Locally sourced — about us"><span aria-hidden="true">&#127793;</span><div><b>Locally sourced</b><small>Fresh from regional growers</small></div></button>
-        <button class="badge" type="button" data-target="#delivery" aria-label="Same-day delivery — delivery info"><span aria-hidden="true">&#128666;</span><div><b>Same-day delivery</b><small>Order before 1pm, Mon–Sat</small></div></button>
-        <button class="badge" type="button" data-custom-open aria-label="Custom arrangements — build a custom order"><span aria-hidden="true">&#9997;</span><div><b>Custom arrangements</b><small>Built for your occasion</small></div></button>
+        <button class="badge" type="button" data-target="#about"><span aria-hidden="true">&#127793;</span><div><b>Locally sourced</b><small>Fresh from regional growers</small></div></button>
+        <button class="badge" type="button" data-target="#delivery"><span aria-hidden="true">&#128666;</span><div><b>Same-day delivery</b><small>Order before 1pm, Mon–Sat</small></div></button>
+        <button class="badge" type="button" data-custom-open><span aria-hidden="true">&#9997;</span><div><b>Custom arrangements</b><small>Built for your occasion</small></div></button>
     </section>
 
     <!-- ===== Shop ===== -->
@@ -68,7 +70,7 @@
                 <h2>Shop our collection</h2>
                 <p>Pick a ready-made favourite, or filter by occasion.</p>
             </div>
-            <div class="filters" id="filters" role="tablist" aria-label="Product categories"></div>
+            <div class="filters" id="filters" role="group" aria-label="Product categories"></div>
             <div class="product-grid" id="productGrid"></div>
         </div>
     </section>
@@ -105,6 +107,8 @@
         </div>
     </section>
 
+    </main>
+
     <!-- ===== Contact / Footer ===== -->
     <footer id="contact" class="site-footer">
         <div class="wrap footer-grid">
@@ -116,24 +120,25 @@
                 <p class="muted">Fresh flowers &amp; local delivery,<br>Hamilton, Ontario.</p>
             </div>
             <div>
-                <h4>Visit / Contact</h4>
+                <h3 class="ps-h4">Visit / Contact</h3>
                 <p class="muted">123 Locke Street S, Hamilton<br>
                 <a href="tel:+19055550123">(905) 555-0123</a><br>
                 <a href="mailto:hello@bloomco.example">hello@bloomco.example</a></p>
             </div>
             <div>
-                <h4>Hours</h4>
+                <h3 class="ps-h4">Hours</h3>
                 <p class="muted">Mon–Fri: 9am – 6pm<br>Sat: 9am – 5pm<br>Sun: Closed</p>
             </div>
         </div>
         <div class="wrap footer-bottom">
-            <small>&copy; <span id="year"></span> Bloom &amp; Co. — Website by <a href="https://joshpower32.github.io/Power-Studio-Storefront/" target="_blank" rel="noopener">PowerStudio</a>. Placeholder photography via <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a>.</small>
+            <small>&copy; <span id="year"></span> Bloom &amp; Co. — Website by <a href="https://joshpower32.github.io/Power-Studio-Storefront/" target="_blank" rel="noopener">PowerStudio</a>. Placeholder photography via <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a>. Forms via <a href="https://web3forms.com" target="_blank" rel="noopener">Web3Forms</a>.</small>
         </div>
+        <nav class="ps-legal" aria-label="Legal"><div class="wrap"><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="cookies.html">Cookies</a></li><li><a href="refund-policy.html">Refunds</a></li><li><a href="accessibility.html">Accessibility</a></li><li><button type="button" data-cc-open>Cookie settings</button></li></ul></div></nav>
     </footer>
 
     <!-- ===== Cart drawer ===== -->
     <div class="drawer-overlay" id="drawerOverlay" hidden></div>
-    <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+    <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true" data-ps-dialog>
         <div class="cart-drawer-head">
             <h3>Your cart</h3>
             <button class="icon-btn" id="cartClose" aria-label="Close cart">&times;</button>
@@ -148,12 +153,12 @@
     </aside>
 
     <!-- ===== Checkout modal ===== -->
-    <div class="modal" id="checkoutModal" aria-hidden="true">
+    <div class="modal" id="checkoutModal" aria-hidden="true" data-ps-dialog>
         <div class="modal-card">
             <button class="icon-btn modal-close" id="checkoutClose" aria-label="Close">&times;</button>
             <div id="checkoutBody">
                 <h3>Checkout</h3>
-                <form id="checkoutForm" class="form">
+                <form id="checkoutForm" class="form" data-consent-purpose="process and deliver my order" data-consent-marketing>
                     <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none !important" aria-hidden="true">
                     <div class="field"><label>Full name<input name="name" required></label></div>
                     <div class="field-row">
@@ -190,7 +195,7 @@
     </div>
 
     <!-- ===== Product detail modal ===== -->
-    <div class="modal" id="productModal" aria-hidden="true">
+    <div class="modal" id="productModal" aria-hidden="true" data-ps-dialog>
         <div class="modal-card modal-card--wide">
             <button class="icon-btn modal-close" id="productClose" aria-label="Close">&times;</button>
             <div id="productModalBody"></div>
@@ -198,24 +203,20 @@
     </div>
 
     <!-- ===== Custom order modal ===== -->
-    <div class="modal" id="customModal" aria-hidden="true">
+    <div class="modal" id="customModal" aria-hidden="true" data-ps-dialog>
         <div class="modal-card modal-card--wide">
             <button class="icon-btn modal-close" id="customClose" aria-label="Close">&times;</button>
             <div id="customModalBody"></div>
         </div>
     </div>
 
-    <!-- ===== Footer ===== -->
-    <footer class="footer">
-        <div class="wrap">
-            <p>&copy; 2026 Bloom &amp; Co. All rights reserved.</p>
-            <p class="footer-credits">Website by <strong>PowerStudio</strong> • Photos via <a href="https://pexels.com" target="_blank" rel="noopener">Pexels</a> • Forms via <a href="https://web3forms.com" target="_blank" rel="noopener">Web3Forms</a></p>
-        </div>
-    </footer>
-
     <!-- ===== Toast ===== -->
     <div class="toast" id="toast" hidden></div>
 
     <script src="app.js"></script>
+    <script src="consent-config.js"></script>
+    <script src="consent.js"></script>
+    <script src="form-consent.js"></script>
+    <script src="dialog-a11y.js"></script>
 </body>
 </html>

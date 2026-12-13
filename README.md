@@ -43,3 +43,19 @@ When an order is placed, the full order (items, options, customer details, total
 4. Place a test order on the live site and confirm the `🛒 NEW ORDER` email arrives.
 
 Free tier = 250 submissions/month per key.
+
+## Legal pages, consent & accessibility (PowerStudio compliance kit)
+
+Settings live in `site.json`. After editing it, rebuild the legal pages:
+
+```bash
+python3 ../_compliance-kit/build.py .
+```
+
+- **Pages:** `privacy.html`, `terms.html`, `cookies.html`, `refund-policy.html`, `accessibility.html`, all linked in the footer with a **Cookie settings** button.
+- **Cookie consent:** an opt-in banner where "Reject" is as prominent as "Accept", plus a preferences dialog (`consent.js`).
+- **Forms:** every form has a required, unticked privacy-consent checkbox (added by `form-consent.js`), plus a separate, unticked marketing opt-in (CASL). Each submission email includes the consent and its timestamp, which is your record of consent.
+- **Modals and drawers** (`dialog-a11y.js`): focus moves in when they open, Tab stays inside, Esc closes them, focus returns to where you were, and the page behind can't be reached.
+- **Accessibility:** passes an automated axe scan (WCAG 2.2 AA + best practices) with 0 violations, on desktop and mobile, on the home page and every legal page.
+
+**Before going live:** the client must read and approve every policy (they're plain-language templates, not legal advice). Replace the placeholder business details and any sample testimonials. Set `"demo"` correctly in `site.json`, then rebuild.

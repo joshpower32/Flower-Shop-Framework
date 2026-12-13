@@ -128,25 +128,25 @@ let activeCat = "All";
 function renderFilters() {
   const cats = ["All", ...new Set(PRODUCTS.map((p) => p.cat))];
   filtersEl.innerHTML = cats.map((c) =>
-    `<button class="filter-chip ${c === activeCat ? "active" : ""}" data-cat="${c}">${c}</button>`).join("");
+    `<button type="button" class="filter-chip ${c === activeCat ? "active" : ""}" aria-pressed="${c === activeCat}" data-cat="${c}">${c}</button>`).join("");
   filtersEl.querySelectorAll(".filter-chip").forEach((b) =>
-    b.addEventListener("click", () => { activeCat = b.dataset.cat; renderFilters(); renderGrid(); }));
+    b.addEventListener("click", () => { activeCat = b.dataset.cat; renderFilters(); document.querySelector("#filters .filter-chip.active")?.focus(); renderGrid(); }));
 }
 
 function renderGrid() {
   const list = PRODUCTS.filter((p) => activeCat === "All" || p.cat === activeCat);
   grid.innerHTML = list.map((p) => {
     const out = p.stock === 0;
-    const open = out ? "" : `data-open="${p.id}" role="button" tabindex="0" aria-label="${esc(p.name)} — view options and order"`;
+    const open = out ? "" : `data-open="${p.id}"`;
     return `
     <article class="product-card ${out ? "is-out" : ""}" ${open}>
       <div class="product-media" data-id="${p.id}">${productMedia(p)}${stockTag(p)}</div>
       <div class="product-body">
-        <h3>${esc(p.name)}</h3>
+        <h3>${out ? esc(p.name) : `<button type="button" class="card-btn">${esc(p.name)}</button>`}</h3>
         <p class="product-desc">${esc(p.desc)}</p>
         <div class="product-foot">
           <span class="price">from ${fmt(p.price)}</span>
-          <span class="btn btn-primary btn-sm">${out ? "Unavailable" : "Choose options →"}</span>
+          <span class="btn btn-primary btn-sm" aria-hidden="true">${out ? "Sold out" : "Choose options →"}</span>${out ? '<span class="sr-only">Sold out</span>' : ""}
         </div>
       </div>
     </article>`;
@@ -154,7 +154,6 @@ function renderGrid() {
   grid.querySelectorAll(".product-card[data-open]").forEach((c) => {
     const open = () => openProductModal(c.dataset.open);
     c.addEventListener("click", open);
-    c.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
   });
 }
 
@@ -282,6 +281,7 @@ async function sendOrderEmail(data, total) {
   fd.append("Gift message", data.get("message") || "");
   fd.append("Order", itemsText);
   fd.append("Order total", fmt(total));
+  if (window.PSFormConsent) PSFormConsent.stamp(fd); // timestamped privacy/marketing consent
   try { await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { Accept: "application/json" }, body: fd }); } catch (_) {}
 }
 
@@ -418,7 +418,6 @@ document.querySelectorAll("[data-custom-open]").forEach((b) => b.addEventListene
 document.querySelectorAll(".badge[data-target]").forEach((b) => {
   const go = () => { const t = document.querySelector(b.dataset.target); if (t) t.scrollIntoView({ behavior: "smooth" }); };
   b.addEventListener("click", go);
-  b.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
 });
 
 // === Hero background carousel ===========================================
@@ -436,11 +435,11 @@ function setHero(i) {
   heroIndex = (i + HERO_BG.length) % HERO_BG.length;
   const photo = PEXELS_PHOTOS[HERO_BG[heroIndex].query];
   if (photo) heroEl.style.backgroundImage = `linear-gradient(rgba(34,18,28,.5), rgba(34,18,28,.62)), url("${px(photo.u, 1600)}")`;
-  if (heroDotsEl) heroDotsEl.querySelectorAll("button").forEach((d, di) => d.classList.toggle("active", di === heroIndex));
+  if (heroDotsEl) heroDotsEl.querySelectorAll("button").forEach((d, di) => { d.classList.toggle("active", di === heroIndex); d.setAttribute("aria-pressed", String(di === heroIndex)); });
 }
 function initHero() {
   if (heroDotsEl) {
-    heroDotsEl.innerHTML = HERO_BG.map((_, i) => `<button aria-label="Show background ${i + 1}"></button>`).join("");
+    heroDotsEl.innerHTML = HERO_BG.map((_, i) => `<button type="button" aria-label="Show background ${i + 1}"></button>`).join("");
     heroDotsEl.querySelectorAll("button").forEach((d, di) => d.addEventListener("click", () => setHero(di)));
   }
   setHero(0);

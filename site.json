@@ -1,0 +1,115 @@
+{
+  "_about": "Settings for the PowerStudio compliance kit. After editing: python3 <path>/_compliance-kit/build.py .",
+  "demo": false,
+  "last_updated": "December 13, 2026",
+  "home": "index.html",
+  "business": {
+    "name": "Bloom & Co.",
+    "address": [
+      "123 Locke Street S",
+      "Hamilton, ON"
+    ],
+    "city": "Hamilton",
+    "province": "Ontario",
+    "phone": "(905) 555-0123",
+    "email": "hello@bloomco.example"
+  },
+  "hosting": {
+    "name": "Netlify",
+    "policy": "https://www.netlify.com/privacy/"
+  },
+  "third_parties": [
+    {
+      "name": "Netlify",
+      "purpose": "Hosts this website and receives standard technical data (such as IP address) to deliver it securely.",
+      "policy": "https://www.netlify.com/privacy/"
+    },
+    {
+      "name": "Web3Forms",
+      "purpose": "Delivers messages from our website forms to our email inbox.",
+      "policy": "https://web3forms.com/dpa"
+    },
+    {
+      "name": "Pexels",
+      "purpose": "Serves some of the photos on this website from its image servers.",
+      "policy": "https://www.pexels.com/privacy-policy/"
+    },
+    {
+      "name": "Stripe / PayPal",
+      "purpose": "Process card and PayPal payments if you choose them at checkout. We never see your full card number.",
+      "policy": ""
+    }
+  ],
+  "forms": [
+    {
+      "name": "Order and checkout form",
+      "fields": "your name, email, phone, delivery address, delivery date, card message and payment choice",
+      "marketing": true
+    }
+  ],
+  "embeds": [],
+  "booking": {
+    "enabled": false
+  },
+  "refunds": {
+    "enabled": true,
+    "summary": "Flowers are perishable, so we fix problems fast: tell us within 24 hours of delivery and we'll replace or refund.",
+    "sections": [
+      {
+        "heading": "If something's wrong with your order",
+        "paragraphs": [
+          "If your flowers arrive damaged, wilted or noticeably different from what you ordered, contact us within 24 hours of delivery with a photo. We'll send a replacement arrangement or refund the item, whichever you prefer."
+        ]
+      },
+      {
+        "heading": "Substitutions",
+        "paragraphs": [
+          "Flowers are seasonal. If a stem in your arrangement isn't available, we'll substitute one of equal or greater value in the same style and colour. Substitutions aren't grounds for a refund."
+        ]
+      },
+      {
+        "heading": "Changes and cancellations",
+        "paragraphs": [
+          "You can change or cancel an order for a full refund up to 24 hours before the delivery or pickup date. After that, the flowers have usually been prepared, so we can't refund the order, but we're happy to change the card message or delivery details if we can."
+        ]
+      },
+      {
+        "heading": "Missed deliveries",
+        "paragraphs": [
+          "If nobody is home, we'll leave the arrangement in a safe place or with a neighbour where we can, or bring it back to the shop for pickup. If the delivery address was wrong, a second delivery fee may apply."
+        ]
+      },
+      {
+        "heading": "How refunds are paid",
+        "paragraphs": [
+          "Refunds go back to the original payment method (card, PayPal or e-Transfer) within 5 to 10 business days of approval."
+        ]
+      }
+    ]
+  },
+  "motion_toggle": false,
+  "theme": {
+    "bg": "#fcf9f7",
+    "surface": "#ffffff",
+    "ink": "#2e2a2b",
+    "muted": "#776d6c",
+    "line": "#ece2dc",
+    "brand": "#b5547a",
+    "on_brand": "#ffffff",
+    "link": "#883f5c",
+    "focus": "#b5547a",
+    "font_head": "\"Gilda Display\", Georgia, serif",
+    "font_body": "\"Nunito Sans\", system-ui, sans-serif",
+    "form_accent": "#b5547a",
+    "form_error": "#b3261e",
+    "fonts_css": "fonts.css"
+  },
+  "upgrade": {
+    "forms": {
+      "checkoutForm": {
+        "purpose": "process and deliver my order",
+        "marketing": true
+      }
+    }
+  }
+}
